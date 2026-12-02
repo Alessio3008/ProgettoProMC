@@ -31,7 +31,10 @@ void hideCursor(void){
 
 }
 
-
+void clearScreen(void) {
+    system("cls");
+    fflush(stdout);
+}
 
 
 void drawGame(char board[HEIGHT][WIDTH], Game *game) {
@@ -56,6 +59,7 @@ void drawGame(char board[HEIGHT][WIDTH], Game *game) {
 }
 
 void printGameOver(const Game *game) {
+    resetCursor();
     printf("##################################\n");
     printf("##################################\n");
     printf("#                                #\n");
@@ -64,10 +68,12 @@ void printGameOver(const Game *game) {
     printf("##################################\n");
     printf("##################################\n");
     printf("         |FINAL SCORE: %d|\n", game->points);
+    fflush(stdout); 
 }
 
 void printPause(Game *game) {
-    printf("\x1b[H\x1b[2J");
+    clearScreen();
+
     printf("##################################\n");
     printf("##################################\n");
     printf("#                                #\n");
@@ -77,8 +83,10 @@ void printPause(Game *game) {
     printf("##################################\n");
     printf("         | SCORE: %d|\n", game->points);
 
+    ShowCursor(1);
     fflush(stdout);
 }
+
 
 
 void startGame(char board[HEIGHT][WIDTH], Game *game) {
@@ -134,6 +142,7 @@ void updateGame(Game *game) {
 
     if (bodyCollision(game->snake)) {
         game->gameOver = 1;
+        clearScreen();
         printGameOver(game);
     }
 }
@@ -174,6 +183,7 @@ void handleInput(Game *game) {
 
         if (input == 'p' || input == 'P') {
             game->paused = !game->paused;
+            clearScreen();
         }
         changeDirection(game->snake, input);
     }

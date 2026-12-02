@@ -37,6 +37,8 @@ void printPause(Game *game);
 void resetCursor(void);
 
 void hideCursor(void);
+
+void clearScreen(void);
  
 
 
