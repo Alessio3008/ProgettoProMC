@@ -8,6 +8,32 @@
 #include <windows.h>
 
 
+
+
+void resetCursor(void){
+
+    COORD position = {0,0};
+
+    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE),position);
+}
+
+void hideCursor(void){
+
+    HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
+
+    CONSOLE_CURSOR_INFO cursorInfo;
+
+    GetConsoleCursorInfo(console, &cursorInfo);
+
+    cursorInfo.bVisible = FALSE;
+
+    SetConsoleCursorInfo(console, &cursorInfo);
+
+}
+
+
+
+
 void drawGame(char board[HEIGHT][WIDTH], Game *game) {
     /* stampa e porta cursore all'inizio
      * printf("\x1b[H\x1b[2J");
@@ -15,7 +41,7 @@ void drawGame(char board[HEIGHT][WIDTH], Game *game) {
      * fflush(stdout);
      */
 
-    printf("\x1b[H\x1b[2J");
+    resetCursor();
 
     initBoard(board);
     drawSnake(board, game->snake);
@@ -68,6 +94,9 @@ void startGame(char board[HEIGHT][WIDTH], Game *game) {
     drawSnake(board, game->snake);
     drawFood(board, game->food);
     printBoard(board);
+
+    system("cls");
+    hideCursor();
 
     while (!game->gameOver) {
         handleInput(game);

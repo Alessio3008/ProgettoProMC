@@ -34,4 +34,14 @@ void handleInput(Game *game);
 
 void printPause(Game *game);
 
+void resetCursor(void);
+
+void hideCursor(void);
+ 
+
+
+
+
+
+
 #endif //CLION_GAME_H
